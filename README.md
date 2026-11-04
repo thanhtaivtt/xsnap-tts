@@ -44,6 +44,8 @@ XSnap TTS is not yet signed with an Apple or Microsoft certificate, so the first
   ```
 - **Windows:** when SmartScreen appears, click **More info**, then **Run anyway**.
 
+After that, the app keeps itself up to date: it checks for a new version when it starts and asks before installing it. You can also check from Settings → About.
+
 ## Your keys and your text
 
 - Azure, OpenAI and Vbee keys are saved only on your computer and are sent only to the provider they belong to.
@@ -70,7 +72,7 @@ The **Guide** tab in the app documents every route, tool, parameter and error, u
 
 ## Report a problem
 
-Open an [issue](https://github.com/thanhtaivtt/xsnap-tts/issues/new/choose). Include your app version (it is in the installer's file name), your system, and what you were doing. The Activity page often shows the exact error.
+Open an [issue](https://github.com/thanhtaivtt/xsnap-tts/issues/new/choose). Include your app version (Settings → About), your system, and what you were doing. The Activity page often shows the exact error.
 
 ## License
 

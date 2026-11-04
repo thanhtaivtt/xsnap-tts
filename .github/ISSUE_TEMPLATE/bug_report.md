@@ -14,7 +14,7 @@ labels: bug
 
 **Your setup**
 
-- XSnap TTS version: <!-- from the installer file name, e.g. 0.1.0 -->
+- XSnap TTS version: <!-- Settings → About -->
 - System: <!-- e.g. macOS 15 on Apple Silicon, Windows 11 -->
 - Voice provider: <!-- Bing, Azure, OpenAI or Vbee -->
 
