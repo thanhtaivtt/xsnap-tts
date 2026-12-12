@@ -11,6 +11,10 @@
 
 <p align="center">
   <a href="https://github.com/thanhtaivtt/xsnap-tts/releases/latest"><b>Download the latest version</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://thanhtaivtt.github.io/xsnap-tts/">Website</a>
+  &nbsp;·&nbsp;
+  <a href="https://thanhtaivtt.github.io/xsnap-tts/vi/">Tiếng Việt</a>
 </p>
 
 ---

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XSnap TTS: natural voice-overs from text and subtitles</title>
+  <meta name="description" content="A free desktop app for macOS and Windows that reads your scripts and SRT subtitles aloud in natural voices and saves them as MP3. Bing voices need no account; Azure, OpenAI and Vbee are built in. Includes an API and MCP server for AI agents.">
+  <link rel="canonical" href="https://thanhtaivtt.github.io/xsnap-tts/">
+  <link rel="alternate" hreflang="en" href="https://thanhtaivtt.github.io/xsnap-tts/">
+  <link rel="alternate" hreflang="vi" href="https://thanhtaivtt.github.io/xsnap-tts/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://thanhtaivtt.github.io/xsnap-tts/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="XSnap TTS: natural voice-overs from text and subtitles">
+  <meta property="og:description" content="Paste a script or drop an SRT, pick a voice, get an MP3. Free for macOS and Windows.">
+  <meta property="og:url" content="https://thanhtaivtt.github.io/xsnap-tts/">
+  <meta property="og:image" content="https://thanhtaivtt.github.io/xsnap-tts/assets/og.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12100e">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/json" id="strings">
+    {"play": "Play", "listen": "Listen to this subtitle", "stop": "Stop", "forMac": "Download for Mac", "forWindows": "Download for Windows", "version": "Latest version: {v}"}
+  </script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap nav">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="32" height="32">XSnap TTS</a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="hide-narrow"><a href="#features">Features</a></li>
+        <li class="hide-narrow"><a href="#developers">For developers</a></li>
+        <li class="hide-narrow"><a href="#download">Download</a></li>
+        <li><a class="lang" href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Your script, read aloud in a voice worth hearing.</h1>
+        <p class="lede">XSnap TTS turns text and SRT subtitles into natural MP3 voice-overs on your Mac or PC. Pick a voice below and listen.</p>
+        <div class="cta">
+          <a class="button" href="#download" data-hero-download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+            <span>Download free</span>
+          </a>
+          <span class="alt">macOS 10.15 or later, Windows 10 or later. <a href="#download">All downloads</a></span>
+        </div>
+        <p class="note">Free to use, signed by Apple, and Bing voices work without an account.</p>
+
+        <div class="player">
+          <div class="voices" role="group" aria-label="Voice samples">
+            <button class="voice" type="button" aria-pressed="true" data-src="assets/audio/aria.mp3" data-name="Aria" data-lang="English" data-text="Paste your script, pick a voice, and you have a natural voice-over in seconds. No studio, no account.">
+              <span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></span>Aria <span class="lang-tag">English</span>
+            </button>
+            <button class="voice" type="button" aria-pressed="false" data-src="assets/audio/hoaimy.mp3" data-name="HoaiMy" data-lang="Vietnamese" data-text="Xin chào, mình là Hoài My. Dán kịch bản vào, chọn một giọng, và bạn có ngay file MP3 để dùng cho video.">
+              <span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></span>HoaiMy <span class="lang-tag">Vietnamese</span>
+            </button>
+            <button class="voice" type="button" aria-pressed="false" data-src="assets/audio/namminh.mp3" data-name="NamMinh" data-lang="Vietnamese" data-text="Phụ đề của bạn được đọc đúng từng mốc thời gian, khớp với khung hình, không cần chỉnh tay.">
+              <span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></span>NamMinh <span class="lang-tag">Vietnamese</span>
+            </button>
+            <button class="voice" type="button" aria-pressed="false" data-src="assets/audio/nanami.mp3" data-name="Nanami" data-lang="Japanese" data-text="こんにちは。台本を貼り付けて声を選ぶだけで、自然なナレーションがすぐに完成します。">
+              <span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></span>Nanami <span class="lang-tag">Japanese</span>
+            </button>
+          </div>
+          <div class="stage">
+            <button class="play" type="button" aria-pressed="false" aria-label="Play Aria">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>
+            </button>
+            <canvas class="wave" aria-hidden="true"></canvas>
+          </div>
+          <p class="caption" aria-live="polite"><b>Aria, English.</b> Paste your script, pick a voice, and you have a natural voice-over in seconds. No studio, no account.</p>
+          <audio controls preload="none" src="assets/audio/aria.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="features">
+      <div class="wrap">
+        <div class="feature">
+          <div class="copy">
+            <h3>Text to Audio</h3>
+            <p>Paste a script of any length, or open a text file. You get one MP3, however long it is.</p>
+            <ul>
+              <li>Long scripts are split, read in parallel and joined into one file.</li>
+              <li>Listen to any voice before you render, then set speed and pitch.</li>
+              <li>Filter hundreds of voices by country and gender.</li>
+            </ul>
+          </div>
+          <img class="shot" src="assets/shots/text-to-audio.jpg" width="1600" height="1030" loading="lazy" alt="The Text to Audio screen: a Vietnamese script on the left, the HoaiMy voice selected on the right, and the Render audio button.">
+        </div>
+
+        <div class="feature flip">
+          <div class="copy">
+            <h3>Subtitle to Audio</h3>
+            <p>Drop an SRT file and get a voice track where every line starts at its own timestamp. Put it under your video and it lines up.</p>
+            <ul>
+              <li>Gaps between lines stay silent, so timing holds.</li>
+              <li>A line too long for its slot is read a little faster, up to 1.5×.</li>
+              <li>Works with Bing, Azure and OpenAI voices, and Vbee dubbing for Vietnamese.</li>
+            </ul>
+          </div>
+          <div class="timeline" data-length="8.5">
+            <ol class="cues">
+              <li data-start="0.3" data-end="2.6"><time>00:00:00,3</time><span>Đây là một đoạn phụ đề.</span></li>
+              <li data-start="3.2" data-end="5.6"><time>00:00:03,2</time><span>Mỗi dòng bắt đầu đúng mốc của nó.</span></li>
+              <li data-start="6.2" data-end="8.4"><time>00:00:06,2</time><span>Dòng dài được đọc nhanh hơn một chút cho vừa.</span></li>
+            </ol>
+            <div class="track" aria-hidden="true">
+              <span class="clip" style="left:3.5%;width:27%"></span>
+              <span class="clip" style="left:37.6%;width:28.2%"></span>
+              <span class="clip" style="left:72.9%;width:25.9%"></span>
+              <span class="head"></span>
+            </div>
+            <div class="ticks" aria-hidden="true"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span></div>
+            <button class="listen" type="button" aria-pressed="false"><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg><svg class="i-stop" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="currentColor"/></svg><span>Listen to this subtitle</span></button>
+            <audio preload="none" src="assets/audio/subtitle.mp3"></audio>
+          </div>
+        </div>
+
+        <div class="feature" id="developers">
+          <div class="copy">
+            <h3>For scripts and AI agents</h3>
+            <p>Turn on the built-in server and render from code. Claude Code, Cursor and Claude Desktop can call it over MCP; anything else can use the REST API.</p>
+            <ul>
+              <li>Three tools: list voices, read text aloud, voice a subtitle.</li>
+              <li>Listens only on your computer unless you open it to your network, which always needs an API key.</li>
+              <li>The app has a guide with every route and tool, filled in with your address and key.</li>
+            </ul>
+          </div>
+          <div class="code" data-tabs>
+            <div class="tabs" role="tablist" aria-label="Client">
+              <button role="tab" id="t-claude" aria-controls="p-claude" aria-selected="true">Claude Code</button>
+              <button role="tab" id="t-cursor" aria-controls="p-cursor" aria-selected="false">Cursor</button>
+              <button role="tab" id="t-curl" aria-controls="p-curl" aria-selected="false">curl</button>
+            </div>
+            <div role="tabpanel" id="p-claude" aria-labelledby="t-claude"><pre><span class="c"># Add the server once</span>
+claude mcp add --transport http xsnap-tts http://127.0.0.1:8765/mcp
+
+<span class="c"># Then just ask</span>
+Read intro.md in a Vietnamese female voice and save it as intro.
+
+<span class="k">text_to_audio</span> → Saved <span class="s">intro-20261212-091530.mp3</span> (42.6 s)</pre></div>
+            <div role="tabpanel" id="p-cursor" aria-labelledby="t-cursor" hidden><pre><span class="c">// ~/.cursor/mcp.json</span>
+{
+  "mcpServers": {
+    "xsnap-tts": { "url": "http://127.0.0.1:8765/mcp" }
+  }
+}</pre></div>
+            <div role="tabpanel" id="p-curl" aria-labelledby="t-curl" hidden><pre>curl -X POST http://127.0.0.1:8765/api/v1/text-to-audio \
+  -H "Content-Type: application/json" \
+  -d '{"voice": "en-US-AriaNeural", "text": "Hello there"}'
+
+<span class="c"># → {"file": "voiceover-20261212-091530.mp3",</span>
+<span class="c">#    "url": "http://127.0.0.1:8765/api/v1/files/…", "durationMs": 1240}</span></pre></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="voices">
+      <div class="wrap">
+        <h2>Free voices to start, better ones when you need them.</h2>
+        <p class="intro">Switch providers with one click. Keys you add stay on your computer.</p>
+        <dl class="providers">
+          <div><dt>Bing</dt><dd class="need">Nothing. Works right away.</dd><dd>Hundreds of neural voices in dozens of languages, free.</dd></div>
+          <div><dt>Azure</dt><dd class="need">Your Azure Speech key and region.</dd><dd>The same voices with your own quota, for heavy use.</dd></div>
+          <div><dt>OpenAI</dt><dd class="need">Your OpenAI API key.</dd><dd>Eleven expressive voices that speak many languages.</dd></div>
+          <div><dt>Vbee</dt><dd class="need">Your Vbee account.</dd><dd>Natural Vietnamese voices with regional accents, and subtitle dubbing.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band" id="privacy">
+      <div class="wrap">
+        <h2>Your text and your keys stay yours.</h2>
+        <ul class="promises">
+          <li><h3>Keys stay on this computer</h3><p>Azure, OpenAI and Vbee keys are saved locally and sent only to the provider they belong to.</p></li>
+          <li><h3>Text goes one place</h3><p>Your script goes only to the voice provider you pick. There is no XSnap server in between.</p></li>
+          <li><h3>The API server is off by default</h3><p>When you turn it on, only your computer can reach it, unless you open it to your network with a key.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="download">
+      <div class="wrap">
+        <h2>Download XSnap TTS</h2>
+        <ul class="downloads">
+          <li data-os="mac">
+            <div><h3>Mac with Apple silicon</h3><p>M1 and later. Signed and notarized by Apple.</p></div>
+            <a class="get" data-asset="mac-arm" href="https://github.com/thanhtaivtt/xsnap-tts/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>.dmg</a>
+          </li>
+          <li data-os="mac">
+            <div><h3>Mac with Intel</h3><p>macOS 10.15 or later. Signed and notarized by Apple.</p></div>
+            <a class="get" data-asset="mac-intel" href="https://github.com/thanhtaivtt/xsnap-tts/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>.dmg</a>
+          </li>
+          <li data-os="windows">
+            <div><h3>Windows</h3><p>Windows 10 and 11, 64-bit. Installs WebView2 if it is missing.</p></div>
+            <a class="get" data-asset="windows" href="https://github.com/thanhtaivtt/xsnap-tts/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>Installer</a>
+          </li>
+        </ul>
+        <p class="version">Every version and its changes are on the <a href="https://github.com/thanhtaivtt/xsnap-tts/releases">releases page</a>.</p>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details><summary>Is it free?</summary><p>Yes. The app is free, including for commercial work. Bing voices cost nothing. Azure, OpenAI and Vbee bill you directly for what you use with your own key.</p></details>
+          <details><summary>Do I need an account?</summary><p>No. Install it, pick a Bing voice and render. You only need an account with Azure, OpenAI or Vbee if you want their voices.</p></details>
+          <details><summary>Windows warns me when I open the installer. Is that normal?</summary><p>Yes, for now. The Windows build is not yet signed with a Microsoft certificate, so SmartScreen may ask first. Click <b>More info</b>, then <b>Run anyway</b>. The Mac version is signed and notarized by Apple and opens without a warning.</p></details>
+          <details><summary>How do updates work?</summary><p>The app checks for a new version when it starts and asks before installing it. It never restarts in the middle of a render. You can also check from Settings, then About.</p></details>
+          <details><summary>Can I use the audio in my videos?</summary><p>XSnap TTS puts no limits on your files. Your rights to the audio come from the voice provider you used, so check their terms for commercial use.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 thanhtaivtt. Free to use under the <a href="https://github.com/thanhtaivtt/xsnap-tts/blob/main/LICENSE">XSnap TTS Freeware License</a>.</span>
+      <ul>
+        <li><a href="https://github.com/thanhtaivtt/xsnap-tts/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/thanhtaivtt/xsnap-tts/issues/new/choose">Report a problem</a></li>
+        <li><a href="https://github.com/thanhtaivtt/xsnap-tts">GitHub</a></li>
+        <li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
