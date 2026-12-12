@@ -12,3 +12,4 @@ First public release.
 - API & MCP server for scripts and AI agents, with an in-app guide.
 - Activity page with every render and refused request.
 - Updates itself: checks for a new version at launch and asks before installing.
+- Signed and notarized for macOS.

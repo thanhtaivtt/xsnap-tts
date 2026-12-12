@@ -36,13 +36,9 @@ Get the installer for your system from the [latest release](https://github.com/t
 
 Requires macOS 10.15 or later, or Windows 10 or later. On Windows, the installer adds Microsoft Edge WebView2 if it is missing.
 
-XSnap TTS is not yet signed with an Apple or Microsoft certificate, so the first launch shows a warning:
+On macOS the app is signed and notarized by Apple, so it opens like any other app.
 
-- **macOS:** if it says the app is damaged or from an unidentified developer, right-click the app in Applications and choose **Open**. If that does not help, run this in Terminal:
-  ```sh
-  xattr -cr "/Applications/XSnap TTS.app"
-  ```
-- **Windows:** when SmartScreen appears, click **More info**, then **Run anyway**.
+On Windows it is not yet signed with a Microsoft certificate, so the first launch may show SmartScreen: click **More info**, then **Run anyway**.
 
 After that, the app keeps itself up to date: it checks for a new version when it starts and asks before installing it. You can also check from Settings → About.
 
