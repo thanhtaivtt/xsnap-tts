@@ -2,7 +2,11 @@
 
 New versions are listed here, newest first. Each version also has a page under [Releases](https://github.com/thanhtaivtt/xsnap-tts/releases) with its installers.
 
-## 0.1.1
+## 0.1.2
+
+- New: a "Support XSnap TTS" button at the bottom of the sidebar. It opens the Ko-fi page in your browser if you would like to support development.
+
+## 0.1.1 (2026-12-24)
 
 - Fixed: long text and long subtitle lines read with Bing voices failed with "413 Payload Too Large". Text is now sent to Bing in pieces it accepts and joined back into one file, so scripts of any length work again.
 
